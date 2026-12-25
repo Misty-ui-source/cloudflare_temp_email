@@ -1,0 +1,45 @@
+name = "temp-mail-api"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+workers_dev = true
+
+routes = [
+  { pattern = "api.halotop.eu.cc", custom_domain = true }
+]
+
+[triggers]
+crons = ["0 0 * * *"]
+
+[vars]
+DOMAINS = ["halotop.eu.cc"]
+DEFAULT_DOMAINS = ["halotop.eu.cc"]
+SEND_MAIL_DOMAINS = ["halotop.eu.cc"]
+PREFIX = "tmp"
+DEFAULT_LANG = "zh"
+FRONTEND_URL = "https://mail.halotop.eu.cc"
+BACKEND_URL = "https://api.halotop.eu.cc"
+DISABLE_USER_SYSTEM = true
+DISABLE_ANONYMOUS_USER_CREATE_EMAIL = true
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_ADDRESS_PASSWORD = true
+DEFAULT_SEND_BALANCE = 0
+ENABLE_TG_PUSH_ATTACHMENT = true
+TG_MAX_ADDRESS = 5
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-mail-db"
+database_id = "5786dfa8-5f48-4ba7-8232-f6537daf99bf"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "0b4b90957c5d4ea2967beb6f9f196580"
+
+[[send_email]]
+name = "SEND_MAIL"
+
+[observability]
+enabled = true
