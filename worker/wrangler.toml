@@ -44,3 +44,4 @@ name = "SEND_MAIL"
 [observability]
 enabled = true
 # temp-mail deployment
+# build trigger 2
